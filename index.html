@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Win Pa Pa Min | Data Analyst & UI Designer</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            --pastel-pink: #ffc8dd;
+            --pastel-purple: #cdb4db;
+            --pastel-blue: #a2d2ff;
+            --pastel-green: #d8f3dc;
+            --text-main: #5d5d5d;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* --- Floating Navigation --- */
+        .nav-pill-custom {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 10px 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            z-index: 1000;
+        }
+
+        /* --- Hero with Profile Photo --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: radial-gradient(circle at top right, var(--pastel-pink), transparent),
+                        radial-gradient(circle at bottom left, var(--pastel-blue), transparent);
+        }
+
+        .profile-img {
+            width: 300px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            border: 12px solid white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            animation: profile_blob 8s ease-in-out infinite;
+        }
+
+        @keyframes profile_blob {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+            100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        }
+
+        /* --- Education Timeline --- */
+        .timeline { position: relative; padding: 20px 0; list-style: none; }
+        .timeline:before {
+            content: ''; position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 3px; background: var(--pastel-purple);
+            margin-left: -1.5px;
+        }
+        .timeline-item { margin-bottom: 50px; position: relative; }
+        .timeline-content {
+            width: 45%; padding: 25px; background: white;
+            border-radius: 25px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .timeline-content:hover { transform: scale(1.02); }
+        .timeline-item:nth-child(even) .timeline-content { margin-left: 55%; }
+        .timeline-dot {
+            width: 20px; height: 20px; background: var(--pastel-pink);
+            border-radius: 50%; position: absolute;
+            left: 50%; margin-left: -10px; top: 20px;
+            border: 4px solid white; box-shadow: 0 0 0 3px var(--pastel-pink);
+        }
+
+        /* --- Project Cards --- */
+        .project-card {
+            border: none; border-radius: 25px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white; box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(162, 210, 255, 0.4);
+        }
+
+        /* --- Skill Buttons --- */
+        .skill-btn {
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            background: white;
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        .skill-btn:hover {
+            transform: translateY(-5px) rotate(3deg);
+            background: var(--pastel-purple);
+            color: white;
+        }
+
+        .tech-badge {
+            background: var(--pastel-pink);
+            color: #d63384; font-size: 0.75rem;
+            font-weight: bold; border-radius: 30px;
+            padding: 5px 15px; margin: 2px; display: inline-block;
+        }
+
+        .ui-showcase {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 2px solid white;
+            border-radius: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline:before { left: 20px; }
+            .timeline-content { width: 85%; margin-left: 45px !important; }
+            .timeline-dot { left: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container sticky-top pt-3">
+        <nav class="d-flex justify-content-center">
+            <div class="nav-pill-custom shadow-sm animate__animated animate__fadeInDown">
+                <a class="btn btn-link text-decoration-none text-dark fw-bold px-3" href="#home">Home</a>
+                <a class="btn btn-link text-decoration-none text-dark fw-bold px-3" href="#education">Education</a>
+                <a class="btn btn-link text-decoration-none text-dark fw-bold px-3" href="#projects">Projects</a>
+                <a class="btn btn-link text-decoration-none text-dark fw-bold px-3" href="#contact">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 text-center text-lg-start animate__animated animate__fadeInLeft">
+                    <span class="badge rounded-pill px-3 py-2 mb-3" style="background: var(--pastel-purple); color: white;">Data Analyst & UI Designer</span>
+                    <h1 class="display-3 fw-bold mb-3">Win Pa Pa Min</h1>
+                    <p class="lead mb-4">
+                        A 23-year-old <b>Final Year CS student</b> at <b>UCS Pyay</b>. <br> 
+                        I specialize in <b>Data Analytics</b> and <b>UI Design</b>, creating software that is as insightful as it is beautiful.
+                    </p>
+                    <div class="d-flex justify-content-center justify-content-lg-start gap-3">
+                        <a href="#projects" class="btn btn-dark rounded-pill px-4 shadow">See My Work</a>
+                        <a href="#contact" class="btn btn-outline-dark rounded-pill px-4">Contact Me</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center mt-5 mt-lg-0 animate__animated animate__zoomIn">
+                    <img src="win.jpg" alt="Win Pa Pa Min" class="profile-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-5" style="background: rgba(255,255,255,0.3);">
+        <div class="container py-5">
+            <h2 class="text-center fw-bold mb-5 animate__animated animate__fadeIn">My Education Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content animate__animated animate__fadeInLeft">
+                        <h5 class="fw-bold" style="color: var(--pastel-purple);">Final Year B.C.Sc.</h5>
+                        <p class="mb-1 text-muted">2025 - 2026</p>
+                        <p class="mb-0">University of Computer Studies, Pyay. Majoring in Computer Science with a focus on Data Science.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content animate__animated animate__fadeInRight">
+                        <h5 class="fw-bold" style="color: #6fb3b8;">System Development Years</h5>
+                        <p class="mb-1 text-muted">2022 - 2024</p>
+                        <p class="mb-0">Built various management systems using J2EE, C#, and PHP to master software architecture.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content animate__animated animate__fadeInLeft">
+                        <h5 class="fw-bold" style="color: var(--pastel-pink);">Foundation Year</h5>
+                        <p class="mb-1 text-muted">2019-2022</p>
+                        <p class="mb-0">Started the Computer Science journey at UCS Pyay, focusing on programming logic.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-5">
+        <div class="container py-5">
+            <h2 class="text-center fw-bold mb-2">Projects & Experience</h2>
+            <p class="text-center text-muted mb-5">Combining Backend Logic with Data Analysis</p>
+            
+            <div class="row g-4">
+                <div class="col-md-12">
+                    <div class="card project-card p-4" style="background: linear-gradient(to right, #ffffff, var(--pastel-green)); border: 2px solid white;">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 text-center d-none d-md-block">
+                                <i class="fas fa-chart-pie fa-4x" style="color: #2d6a4f; opacity: 0.5;"></i>
+                            </div>
+                            <div class="col-md-10">
+                                <h4 class="fw-bold">Machine Learning & Data Insights</h4>
+                                <p>Currently researching predictive analytics. I transform raw data into visual dashboards that help in understanding complex trends and student performance patterns.</p>
+                                <span class="tech-badge">Python</span> <span class="tech-badge">Pandas</span> <span class="tech-badge">Matplotlib</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card project-card p-4">
+                        <h5 class="fw-bold"><i class="fas fa-paw me-2" style="color: var(--pastel-pink);"></i>Cutie Paw</h5>
+                        <p class="small text-muted">Pet Shelter System</p>
+                        <p>Management system with a focus on data organization and user-friendly adoption records.</p>
+                        <div class="mt-auto"><span class="tech-badge">PHP</span><span class="tech-badge">JS</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card project-card p-4">
+                        <h5 class="fw-bold"><i class="fas fa-coffee me-2" style="color: var(--pastel-blue);"></i>Cafe System</h5>
+                        <p class="small text-muted">Inventory Analysis</p>
+                        <p>Built with C#, this application tracks sales trends and inventory stock data efficiently.</p>
+                        <div class="mt-auto"><span class="tech-badge">C#</span><span class="tech-badge">SQL</span></div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card project-card p-4">
+                        <h5 class="fw-bold"><i class="fas fa-comments me-2" style="color: var(--pastel-purple);"></i>UCS Pyay Forum</h5>
+                        <p class="small text-muted">Student Community</p>
+                        <p>A J2EE discussion platform designed to handle user data interaction and academic knowledge sharing.</p>
+                        <div class="mt-auto"><span class="tech-badge">J2EE</span><span class="tech-badge">MySQL</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ui-showcase p-4 mt-5 animate__animated animate__fadeInUp">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h4 class="fw-bold" style="color: var(--pastel-purple);"><i class="fas fa-magic me-2"></i>UI/UX & Interactive Design</h4>
+                        <p class="mb-0">I believe Data should be beautiful. I love designing modern, "soft-themed" interfaces in Figma and bringing them to life with clean Bootstrap code.</p>
+                    </div>
+                    <div class="col-md-4 text-center mt-3 mt-md-0">
+                        <div class="d-flex justify-content-center gap-2">
+                            <div style="width: 30px; height: 30px; border-radius: 8px; background: var(--pastel-pink);"></div>
+                            <div style="width: 30px; height: 30px; border-radius: 8px; background: var(--pastel-purple);"></div>
+                            <div style="width: 30px; height: 30px; border-radius: 8px; background: var(--pastel-blue);"></div>
+                            <div style="width: 30px; height: 30px; border-radius: 8px; background: var(--pastel-green);"></div>
+                        </div>
+                        <span class="small text-muted mt-1 d-block">Aesthetic Sense</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 pt-4 text-center">
+                <h3 class="fw-bold mb-4">My Skills Playground</h3>
+                <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <button class="skill-btn">Data Analysis</button>
+                    <button class="skill-btn">UI/UX Design</button>
+                    <button class="skill-btn">Python / ML</button>
+                    <button class="skill-btn">SQL Optimization</button>
+                    <button class="skill-btn">C# / J2EE</button>
+                    <button class="skill-btn">Figma</button>
+                    <button class="skill-btn">PHP & Web</button>
+                    <button class="skill-btn">Problem Solving</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="py-5 text-center" style="background: white; border-radius: 50px 50px 0 0;">
+        <div class="container">
+            <h3 class="fw-bold mb-4">Let's Connect!</h3>
+            <div class="d-flex justify-content-center gap-4 mb-4">
+                <a href="https://github.com/Jinnywww" class="text-dark fs-3 animate__animated animate__pulse animate__infinite"><i class="fab fa-github"></i></a>
+                <a href="#" class="text-dark fs-3"><i class="fab fa-linkedin"></i></a>
+                <a href="mailto:winpapaminminn805@email.com" class="text-dark fs-3"><i class="fas fa-envelope"></i></a>
+            </div>
+            <p class="text-muted">Win Pa Pa Min &bull; 2026 &bull; UCS Pyay Final Year</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
